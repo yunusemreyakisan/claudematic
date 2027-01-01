@@ -8,7 +8,8 @@
 - **Seçilmeyen yollar:** Uygulama içinden claude.ai girişi (resmi değil, kolay bozulur); Claude Code durum satırı (yalnızca terminal kullanılırken güncellenir).
 - **Yenileme:** 5 dakikada bir, Mac uykudan uyanınca ve veri 1 dakikadan eskiyse pencere açılınca.
 - **Renk:** %75'ten itibaren turuncu, %90'dan itibaren kırmızı.
-- **Üst bar:** Solda Claude ikonu (kurulu Claude uygulamasından okunur), sağında **kalan** yüzde. Gösterilen limit 5 saatlik olandır. Başka bir limit uyarı eşiğini geçmiş ve daha doluysa o gösterilir.
+- **Üst bar:** Solda uygulama ikonundaki göstergenin küçük hali, sağında **kalan** yüzde. Gösterilen limit 5 saatlik olandır. Başka bir limit uyarı eşiğini geçmiş ve daha doluysa o gösterilir.
+- **Animasyon:** İbre yalnızca değer değişince ve tıklayınca, bir saniyeden kısa hareket eder. Hareketi Azalt açıksa doğrudan yerine geçer.
 - **Açılış:** Mac açılınca otomatik başlar, uygulamada ayarı yoktur. Sistem Ayarları › Genel › Giriş Öğeleri'nden kapatılabilir.
 - **Hata:** Açıkça gösterilir. Eski veri varsa soluk ve "son bilinen" etiketiyle kalır.
 - **Giriş:** Oturum yoksa "Giriş yap" butonu `claude auth login` komutunu çalıştırır, tarayıcı açılır, giriş bitince veri yenilenir.
@@ -24,8 +25,10 @@
 |---|---|
 | `Sources/ClaudematicCore/Usage.swift` | Veri tipleri, eşikler, yanıtı okuma, Türkçe metinler |
 | `Sources/ClaudematicCore/ClaudeCLI.swift` | `claude` komutunu bulma ve çalıştırma |
+| `Sources/ClaudematicCore/NeedleMotion.swift` | İbrenin her anda nerede olduğu |
 | `Sources/Claudematic/UsageModel.swift` | Durum, zamanlayıcı, giriş akışı |
 | `Sources/Claudematic/Views.swift` | Açılan pencere |
+| `Sources/Claudematic/Gauge.swift` | Üst bardaki gösterge ve hareketi |
 | `Sources/Claudematic/App.swift` | Üst bar öğesi |
 | `Tests/ClaudematicCoreTests/` | Okuma ve komut testleri |
 | `build.sh` | `.app` paketini oluşturur |

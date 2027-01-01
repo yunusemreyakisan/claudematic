@@ -22,7 +22,8 @@ enum Snapshots {
         ]
         for (name, model) in states {
             let button = NSStatusBarButton(frame: NSRect(x: 0, y: 0, width: 110, height: 24))
-            StatusAppearance(usage: model.usage, error: model.error).apply(to: button)
+            let needle = Double(model.usage?.headline?.remaining ?? 0) / 100
+            StatusAppearance(usage: model.usage, error: model.error, needle: needle).apply(to: button)
             save(button, to: folder.appending(path: "\(name)-bar.png"))
             let view = NSHostingView(rootView: PopoverView(model: model).background(Color(nsColor: .windowBackgroundColor)))
             view.frame.size = view.fittingSize

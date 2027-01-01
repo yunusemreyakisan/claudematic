@@ -1,54 +1,75 @@
-# Claudematic
+<p align="center">
+  <img src="docs/images/icon.png" alt="" height="160">
+</p>
 
-<img src="docs/ikon.png" width="96" alt="Claudematic ikonu">
+<h1 align="center">Claudematic</h1>
 
-Claude plan limitinden ne kadar kaldığını Mac'in üst barında gösterir.
+<p align="center">
+  Claude limitinden ne kadar kaldığını menü çubuğunda gösterir.
+</p>
 
-<img src="docs/ekran.png" width="300" alt="5 saatlik ve haftalık limitin kalan yüzdesini gösteren pencere">
+<p align="center">
+  <a href="https://github.com/yunusemreyakisan/claudematic/releases/latest"><img alt="Mac için indir" src="docs/images/download.svg" height="44"></a>
+</p>
 
-- Solda Claude ikonu, sağında 5 saatlik limitten **kalan** yüzde durur. Tıklayınca haftalık limit ve sıfırlanma süreleri görünür.
-- 5 dakikada bir yenilenir.
-- Kullanım %75'i geçince turuncu, %90'ı geçince kırmızı olur.
-- Mac açılınca kendiliğinden başlar.
+<p align="center">
+  <sub>macOS 14 ve üstü · Apple Silicon ve Intel</sub>
+</p>
 
-## Gerekenler
+<br>
 
-- macOS 14 veya üstü (Apple Silicon veya Intel)
-- Claude Pro veya Max gibi plan limiti olan bir hesap
-- [Claude Code](https://code.claude.com/docs/en/setup). Terminal'de kurmak için:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.png">
+  <img alt="Kalan limiti gösteren ikon ve açılan pencere, normal ve azalmış durumda" src="docs/images/hero-light.png">
+</picture>
 
-  ```bash
-  curl -fsSL https://claude.ai/install.sh | bash
-  ```
+<br>
+<br>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/gauge-dark.png">
+    <img alt="İbresi kalan limite göre hareket eden gösterge ikonu" src="docs/images/gauge-light.png" height="72">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>Bir bakışta.</strong> İbre ve yüzde, 5 saatlik limitten kalanı gösterir.<br>
+  <strong>Zamanında.</strong> Limit azalınca turuncuya, bitmeye yakın kırmızıya döner.<br>
+  <strong>Sessizce.</strong> 5 dakikada bir yenilenir, bu sorgu limitinden harcamaz.
+</p>
+
+<br>
 
 ## Kurulum
 
-1. [Son sürümden](../../releases/latest) `Claudematic.zip` dosyasını indir ve aç.
-2. `Claudematic.app` dosyasını **Uygulamalar** klasörüne taşı ve çift tıkla.
-3. macOS uygulamayı açmazsa uyarıyı kapat, **Sistem Ayarları › Gizlilik ve Güvenlik** bölümünün altındaki **Yine de Aç** düğmesine bas. Bu yalnızca ilk açılışta gerekir, çünkü uygulama Apple tarafından onaylanmış (notarized) değil.
-4. Üst barda "Giriş yap" yazıyorsa tıkla, düğmeye bas ve tarayıcıda Claude hesabınla girişi tamamla.
+[Claude Code](https://code.claude.com/docs/en/setup) ve Pro ya da Max gibi limiti olan bir plan gerekir.
 
-## Kaldırma
+```sh
+brew install --cask yunusemreyakisan/tap/claudematic
+```
 
-Uygulamadan **Çıkış**'a bas, sonra `Claudematic.app` dosyasını çöpe at.
+Veya elle:
 
-## Gizlilik
+1. [Son sürümü](https://github.com/yunusemreyakisan/claudematic/releases/latest) indir, **Claudematic**'i **Uygulamalar** klasörüne taşı.
+2. Aç. macOS engellerse **Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç**.
+3. Menü çubuğunda "Giriş yap" yazıyorsa tıkla ve tarayıcıda girişi tamamla.
 
-Claudematic şifreni veya oturum anahtarını görmez. Limiti bilgisayarındaki `claude` komutuna sorar, başka bir yere veri göndermez. Bu sorgu limitinden harcamaz.
+<sub>Claudematic şifreni ve oturum anahtarını görmez. Limiti bilgisayarındaki <code>claude</code> komutuna sorar. Mac açılınca kendiliğinden başlar, Giriş Öğeleri'nden kapatabilirsin.</sub>
 
-Sorgu Claude Code içinde deneysel olarak işaretli. Biçimi değişirse uygulama hata gösterir ve güncellenmesi gerekir.
+<details>
+<summary>Kaynaktan derle</summary>
 
-## Kaynaktan derleme
-
-Xcode gerekir.
-
-```bash
+```sh
+git clone https://github.com/yunusemreyakisan/claudematic && cd claudematic
 swift test
 ./build.sh
 ```
 
-Sonuç `build/Claudematic.app` olarak çıkar.
+Xcode gerekir. Sonuç `build/Claudematic.app` olarak çıkar.
 
----
+</details>
 
-Bu kişisel bir projedir, Anthropic ile bağlantısı yoktur.
+<p align="center">
+  <sub><a href="LICENSE">MIT lisansı</a> · Kişisel bir projedir, Anthropic ile bağlantısı yoktur.</sub>
+</p>
