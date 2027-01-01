@@ -5,7 +5,7 @@
 <h1 align="center">Claudematic</h1>
 
 <p align="center">
-  Claude limitinden ne kadar kaldığını menü çubuğunda gösterir.
+  A lightweight macOS menu bar app that shows your remaining Claude usage at a glance.
 </p>
 
 <p align="center">
