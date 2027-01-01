@@ -60,6 +60,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if popover.isShown { return popover.performClose(nil) }
         model.refreshIfOld()
         needle.sweep()
+        model.openings += 1
         NSApp.activate()
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
         popover.contentViewController?.view.window?.makeKey()

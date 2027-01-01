@@ -18,6 +18,8 @@ enum Snapshots {
             ("2-uyari", UsageModel(usage: usage(78, 92))),
             ("3-giris", UsageModel(error: .signInRequired)),
             ("4-giris-suruyor", UsageModel(error: .signInRequired, isSigningIn: true)),
+            ("6-bekliyor", UsageModel()),
+            ("7-kritik", UsageModel(usage: usage(94, 61))),
             ("5-hata", UsageModel(usage: usage(40, 20), error: .temporarilyUnavailable)),
         ]
         for (name, model) in states {
@@ -35,7 +37,8 @@ enum Snapshots {
         let window = NSWindow(contentRect: view.frame, styleMask: .borderless, backing: .buffered, defer: false)
         window.contentView = view
         view.layoutSubtreeIfNeeded()
-        RunLoop.main.run(until: .now + 0.2)
+        // The dial takes a moment to fill up.
+        RunLoop.main.run(until: .now + 1.3)
         guard let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
         view.cacheDisplay(in: view.bounds, to: bitmap)
         try? bitmap.representation(using: .png, properties: [:])?.write(to: file)

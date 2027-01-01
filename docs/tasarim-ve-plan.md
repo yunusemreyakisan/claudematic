@@ -7,8 +7,9 @@
 - **Veri:** Kurulu `claude` komutuna stream-json üzerinden `get_usage` isteği (`skip_behaviors: true`) gönderilir. Model çağrısı yapılmaz. Uygulama şifre veya oturum anahtarı görmez.
 - **Seçilmeyen yollar:** Uygulama içinden claude.ai girişi (resmi değil, kolay bozulur); Claude Code durum satırı (yalnızca terminal kullanılırken güncellenir).
 - **Yenileme:** 5 dakikada bir, Mac uykudan uyanınca ve veri 1 dakikadan eskiyse pencere açılınca.
-- **Renk:** %75'ten itibaren turuncu, %90'dan itibaren kırmızı.
+- **Renk:** Pencerede normalde yeşil, %75'ten itibaren turuncu, %90'dan itibaren kırmızı.
 - **Üst bar:** Solda uygulama ikonundaki göstergenin küçük hali, sağında **kalan** yüzde. Gösterilen limit 5 saatlik olandır. Başka bir limit uyarı eşiğini geçmiş ve daha doluysa o gösterilir.
+- **Pencere:** Üst barda gösterilen limit ortada büyük bir göstergede, diğerleri altında kartta durur. Gösterge ve çubuklar **kalanı** gösterir, pencere her açıldığında gösterge dolar.
 - **Animasyon:** İbre yalnızca değer değişince ve tıklayınca, bir saniyeden kısa hareket eder. Hareketi Azalt açıksa doğrudan yerine geçer.
 - **Açılış:** Mac açılınca otomatik başlar, uygulamada ayarı yoktur. Sistem Ayarları › Genel › Giriş Öğeleri'nden kapatılabilir.
 - **Hata:** Açıkça gösterilir. Eski veri varsa soluk ve "son bilinen" etiketiyle kalır.

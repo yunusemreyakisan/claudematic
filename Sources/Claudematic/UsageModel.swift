@@ -16,6 +16,8 @@ final class UsageModel: ObservableObject {
     @Published private(set) var isRefreshing = false
     @Published private(set) var isSigningIn = false
     @Published private(set) var launchAtLoginProblem: String?
+    /// Counts window openings, so the dial can fill up each time.
+    @Published var openings = 0
 
     private var timer: Timer?
     private var signInTask: Task<Void, Never>?
