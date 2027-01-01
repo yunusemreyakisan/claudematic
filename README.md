@@ -44,7 +44,7 @@
 
 ## Installation
 
-Requires [Claude Code](https://code.claude.com/docs/en/setup) and a plan with usage limits, such as Pro or Max. The app itself is currently in Turkish.
+Requires [Claude Code](https://code.claude.com/docs/en/setup) and a plan with usage limits, such as Pro or Max. The app is available in English and Turkish and follows your Mac's language.
 
 ```sh
 brew install --cask yunusemreyakisan/tap/claudematic
@@ -54,7 +54,7 @@ Or install it manually:
 
 1. Download the [latest release](https://github.com/yunusemreyakisan/claudematic/releases/latest) and move **Claudematic** to your **Applications** folder.
 2. Open it. If macOS blocks it, go to **System Settings → Privacy & Security** and click **Open Anyway**.
-3. If the menu bar shows **Giriş yap** ("Sign in"), click it and finish signing in from your browser.
+3. If the menu bar shows **Sign in**, click it and finish signing in from your browser.
 
 <sub>Claudematic never sees your password or session token. It asks the <code>claude</code> command on your Mac for your usage. It starts when you log in, and you can turn that off in Login Items.</sub>
 

@@ -41,7 +41,7 @@ public struct ClaudeCLI: Sendable {
         do {
             result = try await run(["auth", "login"], timeout: 600)
         } catch UsageError.timedOut {
-            throw UsageError.signInFailed("süre doldu")
+            throw UsageError.signInFailed(localized("timed out", tr: "süre doldu"))
         }
         guard result.status == 0 else {
             throw UsageError.signInFailed(UsageParser.lastLine(of: result.output))

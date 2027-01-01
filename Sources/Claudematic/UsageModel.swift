@@ -100,7 +100,9 @@ final class UsageModel: ObservableObject {
             NSLog("Login item registration failed: %@", error.localizedDescription)
         }
         if SMAppService.mainApp.status != .enabled {
-            launchAtLoginProblem = "Mac açılınca başlaması için Sistem Ayarları › Genel › Giriş Öğeleri'nden izin ver."
+            launchAtLoginProblem = localized(
+                "To start with your Mac, allow Claudematic in System Settings › General › Login Items.",
+                tr: "Mac açılınca başlaması için Sistem Ayarları › Genel › Giriş Öğeleri'nden izin ver.")
         }
     }
 

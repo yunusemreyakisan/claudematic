@@ -73,20 +73,24 @@ struct PopoverView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             HStack(spacing: 8) {
-                IconButton(symbol: "arrow.clockwise", label: "Yenile", isBusy: model.isRefreshing) { model.refresh() }
+                IconButton(symbol: "arrow.clockwise", label: localized("Refresh", tr: "Yenile"), isBusy: model.isRefreshing) { model.refresh() }
                 Text(statusText(now: now)).font(.caption).foregroundStyle(.secondary)
                 Spacer()
-                IconButton(symbol: "power", label: "Çıkış") { NSApp.terminate(nil) }
+                IconButton(symbol: "power", label: localized("Quit", tr: "Çıkış")) { NSApp.terminate(nil) }
             }
         }
     }
 
     private func statusText(now: Date) -> String {
-        if model.isRefreshing { return "Yenileniyor…" }
+        if model.isRefreshing { return localized("Refreshing…", tr: "Yenileniyor…") }
         guard let usage = model.usage else { return "" }
         let age = now.timeIntervalSince(usage.fetchedAt)
-        let when = age < 60 ? "az önce" : "\(durationText(age)) önce"
-        return model.error == nil ? "Güncellendi: \(when)" : "Son bilinen değerler: \(when)"
+        let when = age < 60
+            ? localized("just now", tr: "az önce")
+            : localized("\(durationText(age)) ago", tr: "\(durationText(age)) önce")
+        return model.error == nil
+            ? localized("Updated \(when)", tr: "Güncellendi: \(when)")
+            : localized("Last known values: \(when)", tr: "Son bilinen değerler: \(when)")
     }
 }
 
@@ -107,15 +111,15 @@ private struct LimitDial: View {
                 DialTicks(position: shown, color: window?.level.color ?? .secondary)
                 VStack(spacing: 0) {
                     if let window {
-                        Text("%\(window.remaining)")
+                        Text(percentText(window.remaining))
                             .font(.system(size: 42, weight: .semibold, design: .rounded))
                             .monospacedDigit()
                             .contentTransition(.numericText())
                             .foregroundStyle(window.level == .normal ? .primary : window.level.color)
-                        Text("kaldı").font(.callout).foregroundStyle(.secondary)
+                        Text(localized("left", tr: "kaldı")).font(.callout).foregroundStyle(.secondary)
                     } else {
                         ProgressView().controlSize(.small)
-                        Text("Alınıyor…").font(.callout).foregroundStyle(.secondary).padding(.top, 6)
+                        Text(localized("Loading…", tr: "Alınıyor…")).font(.callout).foregroundStyle(.secondary).padding(.top, 6)
                     }
                 }
             }
@@ -179,7 +183,7 @@ private struct LimitRow: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(window.title).font(.callout.weight(.medium))
                 Spacer()
-                Text("%\(window.remaining) kaldı")
+                Text(localized("\(percentText(window.remaining)) left", tr: "\(percentText(window.remaining)) kaldı"))
                     .font(.callout)
                     .foregroundStyle(window.level == .normal ? .primary : window.level.color)
             }
@@ -248,7 +252,7 @@ private struct ErrorView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label {
-                Text(model.isSigningIn ? "Tarayıcıda açılan sayfada girişi tamamla." : error.message)
+                Text(model.isSigningIn ? localized("Finish signing in from your browser.", tr: "Tarayıcıda açılan sayfada girişi tamamla.") : error.message)
                     .fixedSize(horizontal: false, vertical: true)
             } icon: {
                 Image(systemName: model.isSigningIn ? "safari" : "exclamationmark.triangle")
@@ -257,7 +261,7 @@ private struct ErrorView: View {
             if model.isSigningIn {
                 HStack {
                     ProgressView().controlSize(.small)
-                    Button("Vazgeç") { model.cancelSignIn() }
+                    Button(localized("Cancel", tr: "Vazgeç")) { model.cancelSignIn() }
                 }
             } else if error.offersSignIn {
                 signInButton
@@ -267,9 +271,9 @@ private struct ErrorView: View {
 
     @ViewBuilder private var signInButton: some View {
         if error == .signInRequired {
-            Button("Giriş yap") { model.signIn() }.buttonStyle(.borderedProminent)
+            Button(localized("Sign in", tr: "Giriş yap")) { model.signIn() }.buttonStyle(.borderedProminent)
         } else {
-            Button("Yeniden giriş yap") { model.signIn() }
+            Button(localized("Sign in again", tr: "Yeniden giriş yap")) { model.signIn() }
         }
     }
 }

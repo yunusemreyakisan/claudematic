@@ -33,7 +33,8 @@ public struct LimitWindow: Identifiable, Equatable, Sendable {
     public func resetText(now: Date) -> String? {
         guard let resetsAt else { return nil }
         let left = resetsAt.timeIntervalSince(now)
-        return left > 0 ? "\(durationText(left)) sonra sıfırlanır" : "Sıfırlandı, yenilenmesi bekleniyor"
+        guard left > 0 else { return localized("Reset, waiting for an update", tr: "Sıfırlandı, yenilenmesi bekleniyor") }
+        return localized("Resets in \(durationText(left))", tr: "\(durationText(left)) sonra sıfırlanır")
     }
 }
 
@@ -71,21 +72,30 @@ public enum UsageError: Error, Equatable, Sendable {
     public var message: String {
         switch self {
         case .claudeNotFound:
-            "Bu Mac'te claude komutu bulunamadı. Claude Code'u kurup yeniden dene."
+            localized("The claude command was not found on this Mac. Install Claude Code and try again.",
+                      tr: "Bu Mac'te claude komutu bulunamadı. Claude Code'u kurup yeniden dene.")
         case .signInRequired:
-            "Limitini görmek için Claude hesabınla giriş yapman gerekiyor."
+            localized("Sign in with your Claude account to see your limit.",
+                      tr: "Limitini görmek için Claude hesabınla giriş yapman gerekiyor.")
         case .limitsNotApplicable:
-            "Giriş yapılan hesapta plan limiti yok. Pro veya Max planının bağlı olduğu hesapla giriş yap."
+            localized("This account has no plan limits. Sign in with the account that has your Pro or Max plan.",
+                      tr: "Giriş yapılan hesapta plan limiti yok. Pro veya Max planının bağlı olduğu hesapla giriş yap.")
         case .temporarilyUnavailable:
-            "Limit bilgisi şu an alınamadı. İnternet bağlantını kontrol et. Sorun sürerse yeniden giriş yap."
+            localized("Your limit could not be loaded. Check your internet connection. If this continues, sign in again.",
+                      tr: "Limit bilgisi şu an alınamadı. İnternet bağlantını kontrol et. Sorun sürerse yeniden giriş yap.")
         case .timedOut:
-            "Claude zamanında yanıt vermedi."
+            localized("Claude did not respond in time.", tr: "Claude zamanında yanıt vermedi.")
         case .unexpectedFormat:
-            "Claude'un yanıt biçimi değişmiş. Bu uygulamanın güncellenmesi gerekiyor."
+            localized("Claude's response format has changed. This app needs an update.",
+                      tr: "Claude'un yanıt biçimi değişmiş. Bu uygulamanın güncellenmesi gerekiyor.")
         case .commandFailed(let detail):
-            detail.isEmpty ? "claude komutu yanıt vermeden kapandı." : "claude komutu hata verdi: \(detail)"
+            detail.isEmpty
+                ? localized("The claude command quit without responding.", tr: "claude komutu yanıt vermeden kapandı.")
+                : localized("The claude command failed: \(detail)", tr: "claude komutu hata verdi: \(detail)")
         case .signInFailed(let detail):
-            detail.isEmpty ? "Giriş tamamlanamadı." : "Giriş tamamlanamadı: \(detail)"
+            detail.isEmpty
+                ? localized("Sign-in was not completed.", tr: "Giriş tamamlanamadı.")
+                : localized("Sign-in was not completed: \(detail)", tr: "Giriş tamamlanamadı: \(detail)")
         }
     }
 
@@ -100,15 +110,12 @@ public enum UsageError: Error, Equatable, Sendable {
 public func durationText(_ seconds: TimeInterval) -> String {
     let minutes = Int(seconds) / 60
     let (days, hours, mins) = (minutes / 1440, minutes % 1440 / 60, minutes % 60)
-    let parts: [String]
-    if days > 0 {
-        parts = ["\(days) gün", hours > 0 ? "\(hours) sa" : ""]
-    } else if hours > 0 {
-        parts = ["\(hours) sa", mins > 0 ? "\(mins) dk" : ""]
-    } else {
-        parts = [mins > 0 ? "\(mins) dk" : "1 dakikadan az"]
-    }
-    return parts.filter { !$0.isEmpty }.joined(separator: " ")
+    let d = localized("\(days)d", tr: "\(days) gün")
+    let h = localized("\(hours)h", tr: "\(hours) sa")
+    let m = localized("\(mins)m", tr: "\(mins) dk")
+    if days > 0 { return hours > 0 ? "\(d) \(h)" : d }
+    if hours > 0 { return mins > 0 ? "\(h) \(m)" : h }
+    return mins > 0 ? m : localized("less than a minute", tr: "1 dakikadan az")
 }
 
 enum UsageParser {
@@ -166,16 +173,20 @@ enum UsageParser {
         guard let limits = body.rate_limits else { throw UsageError.temporarilyUnavailable }
 
         var windows = [
-            window("five_hour", "5 saatlik limit", limits.five_hour?.utilization, limits.five_hour?.resets_at),
-            window("seven_day", "Haftalık limit", limits.seven_day?.utilization, limits.seven_day?.resets_at),
-            window("seven_day_sonnet", "Haftalık · Sonnet", limits.seven_day_sonnet?.utilization, limits.seven_day_sonnet?.resets_at),
+            window("five_hour", localized("5-hour limit", tr: "5 saatlik limit"), limits.five_hour?.utilization, limits.five_hour?.resets_at),
+            window("seven_day", localized("Weekly limit", tr: "Haftalık limit"), limits.seven_day?.utilization, limits.seven_day?.resets_at),
+            window("seven_day_sonnet", weekly("Sonnet"), limits.seven_day_sonnet?.utilization, limits.seven_day_sonnet?.resets_at),
         ]
         windows += (limits.model_scoped ?? []).map {
-            window("model_\($0.display_name)", "Haftalık · \($0.display_name)", $0.utilization, $0.resets_at)
+            window("model_\($0.display_name)", weekly($0.display_name), $0.utilization, $0.resets_at)
         }
         let known = windows.compactMap { $0 }
         guard !known.isEmpty else { throw UsageError.temporarilyUnavailable }
         return Usage(plan: body.subscription_type, windows: known, fetchedAt: now)
+    }
+
+    private static func weekly(_ model: String) -> String {
+        localized("Weekly · \(model)", tr: "Haftalık · \(model)")
     }
 
     static func lastLine(of output: Data) -> String {

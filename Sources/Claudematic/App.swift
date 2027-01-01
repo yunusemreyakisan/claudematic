@@ -9,7 +9,9 @@ enum Main {
     static func main() {
         #if DEBUG
         if let folder = ProcessInfo.processInfo.environment["SNAPSHOT_DIR"] {
-            return Snapshots.write(to: URL(filePath: folder))
+            let folder = URL(filePath: folder)
+            let hero = ProcessInfo.processInfo.environment["HERO"] != nil
+            return hero ? Snapshots.writeHero(to: folder) : Snapshots.write(to: folder)
         }
         #endif
         let app = NSApplication.shared
@@ -79,19 +81,21 @@ struct StatusAppearance {
         if let error {
             // No number here: an old one would look current.
             let signIn = error == .signInRequired
-            text = signIn ? "Giriş yap" : ""
+            text = signIn ? localized("Sign in", tr: "Giriş yap") : ""
             description = error.message
             color = nil
             image = NSImage(systemSymbolName: signIn ? "person.crop.circle" : "exclamationmark.triangle",
                             accessibilityDescription: nil)
         } else if let window = usage?.headline {
-            text = window.id == "five_hour" ? "%\(window.remaining)" : "Hafta %\(window.remaining)"
-            description = "\(window.title): %\(window.remaining) kaldı, %\(window.used) kullanıldı"
+            let left = percentText(window.remaining), used = percentText(window.used)
+            text = window.id == "five_hour" ? left : localized("Week \(left)", tr: "Hafta \(left)")
+            description = localized("\(window.title): \(left) left, \(used) used",
+                                    tr: "\(window.title): \(left) kaldı, \(used) kullanıldı")
             color = window.level.nsColor
             image = GaugeGlyph.image(position: needle, color: window.level.nsColor)
         } else {
             text = "…"
-            description = "Claude limiti alınıyor"
+            description = localized("Loading Claude limit", tr: "Claude limiti alınıyor")
             color = nil
             image = GaugeGlyph.image(position: needle, color: nil)
         }

@@ -14,6 +14,7 @@
 - **Açılış:** Mac açılınca otomatik başlar, uygulamada ayarı yoktur. Sistem Ayarları › Genel › Giriş Öğeleri'nden kapatılabilir.
 - **Hata:** Açıkça gösterilir. Eski veri varsa soluk ve "son bilinen" etiketiyle kalır.
 - **Giriş:** Oturum yoksa "Giriş yap" butonu `claude auth login` komutunu çalıştırır, tarayıcı açılır, giriş bitince veri yenilenir.
+- **Dil:** İngilizce ve Türkçe. Mac'in dil sırasını izler, uygun dil yoksa İngilizce açılır. Sistem Ayarları › Genel › Dil ve Bölge › Uygulamalar'dan yalnızca bu uygulama için değiştirilebilir.
 - **Kapsam dışı:** Bildirimler, geçmiş grafiği, birden çok hesap.
 
 ## Bilinen risk
@@ -24,7 +25,8 @@
 
 | Dosya | Görevi |
 |---|---|
-| `Sources/ClaudematicCore/Usage.swift` | Veri tipleri, eşikler, yanıtı okuma, Türkçe metinler |
+| `Sources/ClaudematicCore/Usage.swift` | Veri tipleri, eşikler, yanıtı okuma |
+| `Sources/ClaudematicCore/Language.swift` | Dil seçimi ve iki dilli metinler |
 | `Sources/ClaudematicCore/ClaudeCLI.swift` | `claude` komutunu bulma ve çalıştırma |
 | `Sources/ClaudematicCore/NeedleMotion.swift` | İbrenin her anda nerede olduğu |
 | `Sources/Claudematic/UsageModel.swift` | Durum, zamanlayıcı, giriş akışı |
