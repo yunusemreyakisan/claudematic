@@ -20,7 +20,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.png">
-  <img alt="Kalan limiti gösteren ikon ve açılan pencere, normal ve azalmış durumda" src="docs/images/hero-light.png">
+  <img alt="Menü çubuğundaki gösterge ve açılan pencere: solda limitin %72'si, sağda %18'i kalmış" src="docs/images/hero-light.png">
 </picture>
 
 <br>
@@ -34,7 +34,8 @@
 </p>
 
 <p align="center">
-  <strong>Bir bakışta.</strong> İbre ve yüzde, 5 saatlik limitten kalanı gösterir.<br>
+  <strong>Bir bakışta.</strong> Menü çubuğundaki ibre ve yüzde, 5 saatlik limitten kalanı gösterir.<br>
+  <strong>Tek tıkla.</strong> Büyük gösterge dolar, haftalık limit ve sıfırlanma süreleri altında.<br>
   <strong>Zamanında.</strong> Limit azalınca turuncuya, bitmeye yakın kırmızıya döner.<br>
   <strong>Sessizce.</strong> 5 dakikada bir yenilenir, bu sorgu limitinden harcamaz.
 </p>
